@@ -40,7 +40,7 @@ class PaystackService {
                 addProperty("amount", amountSubunits)
                 addProperty("currency", "KES")
                 addProperty("reference", reference)
-                addProperty("callback_url", "https://eventhub.co.ke/paystack-callback")
+                addProperty("callback_url", "eventhub://paystack-callback")
             }
 
             val requestBody = jsonBody.toString().toRequestBody("application/json".toMediaType())
