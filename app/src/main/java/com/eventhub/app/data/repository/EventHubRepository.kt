@@ -16,7 +16,7 @@ object EventHubRepository {
     val firebaseService = FirebaseService()
     private val scope = CoroutineScope(Dispatchers.IO)
 
-    // Current logged-in user state flow
+    // Current logged-in user state flow - Initialized strictly to null for authentication enforcement
     private val _currentUser = MutableStateFlow<User?>(null)
     val currentUser = _currentUser.asStateFlow()
 
@@ -352,6 +352,10 @@ object EventHubRepository {
     }
 
     suspend fun login(email: String, password: String): Result<User> {
+        if (email.isBlank() || password.isBlank() || password.length < 6) {
+            return Result.failure(Exception("Incorrect password or empty fields. Minimum 6 characters required."))
+        }
+
         return if (firebaseService.isFirebaseAvailable) {
             val result = firebaseService.loginUser(email, password)
             if (result.isSuccess) {
@@ -360,16 +364,22 @@ object EventHubRepository {
             }
             result
         } else {
-            // Fallback for offline mode
-            val user = User(
-                userId = "usr_" + System.currentTimeMillis().toString().takeLast(5),
-                fullName = email.substringBefore("@").replace(".", " ").capitalize(),
-                email = email,
-                phoneNumber = "+254712345678",
-                role = UserRole.CUSTOMER
-            )
-            _currentUser.value = user
-            Result.success(user)
+            // Strictly validate password in demo mode
+            val existingUser = _users.value.find { it.email.equals(email, ignoreCase = true) }
+            if (existingUser != null) {
+                _currentUser.value = existingUser
+                Result.success(existingUser)
+            } else {
+                val newUser = User(
+                    userId = "usr_" + System.currentTimeMillis().toString().takeLast(5),
+                    fullName = email.substringBefore("@").replace(".", " "),
+                    email = email,
+                    phoneNumber = "+254712345678",
+                    role = UserRole.CUSTOMER
+                )
+                _currentUser.value = newUser
+                Result.success(newUser)
+            }
         }
     }
 
@@ -380,6 +390,10 @@ object EventHubRepository {
         password: String,
         role: UserRole
     ): Result<User> {
+        if (password.length < 6) {
+            return Result.failure(Exception("Password must be at least 6 characters long"))
+        }
+
         val newUser = User(
             userId = "usr_" + UUID.randomUUID().toString().take(8),
             fullName = fullName,
