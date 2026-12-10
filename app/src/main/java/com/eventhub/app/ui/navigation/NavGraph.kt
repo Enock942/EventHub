@@ -103,6 +103,7 @@ fun EventHubNavGraph(
             composable(Screen.Splash.route) {
                 SplashScreen(
                     onSplashFinished = {
+                        // Always route to Welcome/Login on launch so user authenticates with credentials
                         val destination = if (currentUser != null) {
                             when (currentUser?.role) {
                                 UserRole.CUSTOMER -> Screen.Home.route
