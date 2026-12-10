@@ -1,6 +1,9 @@
 package com.eventhub.app.ui.screens.auth
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.*
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -11,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -24,18 +28,22 @@ import kotlinx.coroutines.delay
 fun SplashScreen(
     onSplashFinished: () -> Unit
 ) {
-    val scale = remember { Animatable(0.5f) }
+    val scale = remember { Animatable(0.4f) }
+    val alpha = remember { Animatable(0f) }
+    var textVisible by remember { mutableStateOf(false) }
 
     LaunchedEffect(key1 = true) {
+        alpha.animateTo(1f, animationSpec = tween(600))
         scale.animateTo(
-            targetValue = 1.1f,
-            animationSpec = tween(durationMillis = 800, easing = OvershootInterpolator(2f)::getInterpolation)
+            targetValue = 1.05f,
+            animationSpec = tween(durationMillis = 700, easing = OvershootInterpolator(2.5f)::getInterpolation)
         )
         scale.animateTo(
             targetValue = 1.0f,
             animationSpec = tween(durationMillis = 300)
         )
-        delay(1000)
+        textVisible = true
+        delay(1200)
         onSplashFinished()
     }
 
@@ -47,11 +55,13 @@ fun SplashScreen(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.scale(scale.value)
+            modifier = Modifier
+                .scale(scale.value)
+                .alpha(alpha.value)
         ) {
             Box(
                 modifier = Modifier
-                    .size(100.dp)
+                    .size(110.dp)
                     .background(SecondaryVibrantOrange, shape = MaterialTheme.shapes.extraLarge),
                 contentAlignment = Alignment.Center
             ) {
@@ -59,7 +69,7 @@ fun SplashScreen(
                     imageVector = Icons.Default.ConfirmationNumber,
                     contentDescription = "EventHub Logo",
                     tint = Color.White,
-                    modifier = Modifier.size(54.dp)
+                    modifier = Modifier.size(60.dp)
                 )
             }
 
@@ -67,17 +77,24 @@ fun SplashScreen(
 
             Text(
                 text = "EventHub",
-                fontSize = 36.sp,
+                fontSize = 38.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
             )
 
-            Text(
-                text = "Discover • Book • Experience",
-                fontSize = 14.sp,
-                color = Color.White.copy(alpha = 0.8f),
-                fontWeight = FontWeight.Medium
-            )
+            Spacer(modifier = Modifier.height(6.dp))
+
+            AnimatedVisibility(
+                visible = textVisible,
+                enter = fadeIn(tween(400)) + slideInVertically(initialOffsetY = { 20 })
+            ) {
+                Text(
+                    text = "Discover • Book • Experience",
+                    fontSize = 15.sp,
+                    color = Color.White.copy(alpha = 0.85f),
+                    fontWeight = FontWeight.Medium
+                )
+            }
         }
     }
 }

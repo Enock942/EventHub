@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="125dp"
+    android:viewportWidth="800"
+    android:viewportHeight="500">
+    <path
+        android:fillColor="#37474F"
+        android:pathData="M0,0h800v500h-800z" />
+    <!-- Campus Pillars -->
+    <path
+        android:fillColor="#78909C"
+        android:pathData="M150,150 h80 v300 h-80 z" />
+    <path
+        android:fillColor="#78909C"
+        android:pathData="M360,150 h80 v300 h-80 z" />
+    <path
+        android:fillColor="#78909C"
+        android:pathData="M570,150 h80 v300 h-80 z" />
+    <!-- Roof -->
+    <path
+        android:fillColor="#FF6D00"
+        android:pathData="M100,150 L400,50 L700,150 Z" />
+</vector>

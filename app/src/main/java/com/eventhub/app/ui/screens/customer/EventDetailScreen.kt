@@ -8,21 +8,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.ConfirmationNumber
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import com.eventhub.app.ui.components.EventHubTopAppBar
-import com.eventhub.app.ui.components.PrimaryButton
 import com.eventhub.app.ui.theme.PrimaryDeepPurple
 import com.eventhub.app.ui.theme.SecondaryVibrantOrange
 import com.eventhub.app.utils.Formatters
@@ -42,6 +42,17 @@ fun EventDetailScreen(
             Text("Event not found")
         }
         return
+    }
+
+    val context = LocalContext.current
+    val imageModel: Any = remember(event.posterUrl) {
+        if (event.posterUrl.startsWith("drawable/")) {
+            val resName = event.posterUrl.removePrefix("drawable/")
+            val resId = context.resources.getIdentifier(resName, "drawable", context.packageName)
+            if (resId != 0) resId else event.posterUrl
+        } else {
+            event.posterUrl
+        }
     }
 
     Scaffold(
@@ -99,14 +110,46 @@ fun EventDetailScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
         ) {
-            AsyncImage(
-                model = event.posterUrl,
-                contentDescription = event.title,
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(240.dp),
-                contentScale = ContentScale.Crop
-            )
+                    .height(240.dp)
+            ) {
+                SubcomposeAsyncImage(
+                    model = imageModel,
+                    contentDescription = event.title,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    loading = {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(
+                                color = PrimaryDeepPurple,
+                                modifier = Modifier.size(36.dp)
+                            )
+                        }
+                    },
+                    error = {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(PrimaryDeepPurple.copy(alpha = 0.1f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Event,
+                                contentDescription = null,
+                                tint = PrimaryDeepPurple,
+                                modifier = Modifier.size(64.dp)
+                            )
+                        }
+                    }
+                )
+            }
 
             Column(modifier = Modifier.padding(20.dp)) {
                 // Category Chip Tag

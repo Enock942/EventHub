@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.eventhub.app.domain.model.EventCategory
@@ -20,7 +21,11 @@ fun ExploreScreen(
     onNavigateToEventDetail: (String) -> Unit
 ) {
     val selectedCategory by eventViewModel.selectedCategory.collectAsState()
-    val filteredEvents = eventViewModel.getFilteredEvents()
+    val allEvents by eventViewModel.allEvents.collectAsState()
+
+    val filteredEvents = remember(selectedCategory, allEvents) {
+        eventViewModel.getFilteredEvents()
+    }
 
     Scaffold(
         topBar = {
@@ -55,13 +60,19 @@ fun ExploreScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(32.dp),
-                    contentAlignment = androidx.compose.ui.Alignment.Center
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "No events found in this category.",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "No events found for ${selectedCategory.displayName}",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        TextButton(onClick = { eventViewModel.selectCategory(EventCategory.ALL) }) {
+                            Text("Show All Events")
+                        }
+                    }
                 }
             } else {
                 LazyColumn(

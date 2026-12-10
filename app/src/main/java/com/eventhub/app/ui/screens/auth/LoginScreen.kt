@@ -16,9 +16,12 @@ import androidx.compose.ui.unit.dp
 import com.eventhub.app.domain.model.UserRole
 import com.eventhub.app.ui.components.EventHubTopAppBar
 import com.eventhub.app.ui.components.PrimaryButton
+import com.eventhub.app.ui.theme.PrimaryDeepPurple
+import com.eventhub.app.viewmodel.AuthViewModel
 
 @Composable
 fun LoginScreen(
+    authViewModel: AuthViewModel,
     onLoginSuccess: (UserRole) -> Unit,
     onNavigateToRegister: () -> Unit,
     onNavigateToForgotPassword: () -> Unit
@@ -26,7 +29,9 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var selectedRole by remember { mutableStateOf(UserRole.CUSTOMER) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val isLoading by authViewModel.isLoading.collectAsState()
+    val errorMessage by authViewModel.errorMessage.collectAsState()
 
     Scaffold(
         topBar = {
@@ -53,7 +58,6 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Role Selector Chip Row
             Text(
                 text = "Select Account Role:",
                 style = MaterialTheme.typography.titleMedium,
@@ -82,7 +86,8 @@ fun LoginScreen(
                 leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                singleLine = true
+                singleLine = true,
+                enabled = !isLoading
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -95,7 +100,8 @@ fun LoginScreen(
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true
+                singleLine = true,
+                enabled = !isLoading
             )
 
             TextButton(
@@ -116,16 +122,21 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            PrimaryButton(
-                text = "Sign In as ${selectedRole.name}",
-                onClick = {
-                    if (email.isBlank() || password.isBlank()) {
-                        errorMessage = "Please enter email and password"
-                    } else {
-                        onLoginSuccess(selectedRole)
+            if (isLoading) {
+                CircularProgressIndicator(color = PrimaryDeepPurple)
+            } else {
+                PrimaryButton(
+                    text = "Sign In as ${selectedRole.name}",
+                    onClick = {
+                        authViewModel.login(email, password) { success, userRole ->
+                            if (success) {
+                                authViewModel.switchRole(selectedRole)
+                                onLoginSuccess(selectedRole)
+                            }
+                        }
                     }
-                }
-            )
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 

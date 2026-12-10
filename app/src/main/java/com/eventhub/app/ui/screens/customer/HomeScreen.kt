@@ -39,7 +39,6 @@ fun HomeScreen(
     val currentUser by authViewModel.currentUser.collectAsState()
     val events by eventViewModel.allEvents.collectAsState()
     val featuredEvents = events.filter { it.isFeatured }
-    var selectedCategory by remember { mutableStateOf(EventCategory.ALL) }
 
     Scaffold(
         topBar = {
@@ -132,9 +131,8 @@ fun HomeScreen(
                     items(EventCategory.values()) { category ->
                         CategoryChip(
                             category = category,
-                            isSelected = selectedCategory == category,
+                            isSelected = false,
                             onClick = {
-                                selectedCategory = category
                                 eventViewModel.selectCategory(category)
                                 onNavigateToExplore()
                             }

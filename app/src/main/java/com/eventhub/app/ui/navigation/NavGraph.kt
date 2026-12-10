@@ -29,6 +29,7 @@ import com.eventhub.app.ui.screens.auth.WelcomeScreen
 import com.eventhub.app.ui.screens.customer.BookingSummaryScreen
 import com.eventhub.app.ui.screens.customer.CustomerProfileScreen
 import com.eventhub.app.ui.screens.customer.DigitalTicketScreen
+import com.eventhub.app.ui.screens.customer.EditProfileScreen
 import com.eventhub.app.ui.screens.customer.EventDetailScreen
 import com.eventhub.app.ui.screens.customer.ExploreScreen
 import com.eventhub.app.ui.screens.customer.HomeScreen
@@ -102,7 +103,17 @@ fun EventHubNavGraph(
             composable(Screen.Splash.route) {
                 SplashScreen(
                     onSplashFinished = {
-                        navController.navigate(Screen.Welcome.route) {
+                        val destination = if (currentUser != null) {
+                            when (currentUser?.role) {
+                                UserRole.CUSTOMER -> Screen.Home.route
+                                UserRole.ORGANIZER -> Screen.OrganizerDashboard.route
+                                UserRole.ADMIN -> Screen.AdminDashboard.route
+                                null -> Screen.Welcome.route
+                            }
+                        } else {
+                            Screen.Welcome.route
+                        }
+                        navController.navigate(destination) {
                             popUpTo(Screen.Splash.route) { inclusive = true }
                         }
                     }
@@ -118,8 +129,8 @@ fun EventHubNavGraph(
 
             composable(Screen.Login.route) {
                 LoginScreen(
+                    authViewModel = authViewModel,
                     onLoginSuccess = { role ->
-                        authViewModel.switchRole(role)
                         val destination = when (role) {
                             UserRole.CUSTOMER -> Screen.Home.route
                             UserRole.ORGANIZER -> Screen.OrganizerDashboard.route
@@ -136,8 +147,8 @@ fun EventHubNavGraph(
 
             composable(Screen.Register.route) {
                 RegisterScreen(
+                    authViewModel = authViewModel,
                     onRegisterSuccess = { role ->
-                        authViewModel.switchRole(role)
                         val destination = when (role) {
                             UserRole.CUSTOMER -> Screen.Home.route
                             UserRole.ORGANIZER -> Screen.OrganizerDashboard.route
@@ -317,11 +328,21 @@ fun EventHubNavGraph(
             composable(Screen.Profile.route) {
                 CustomerProfileScreen(
                     authViewModel = authViewModel,
+                    onNavigateToEditProfile = { navController.navigate(Screen.EditProfile.route) },
+                    onNavigateToTickets = { navController.navigate(Screen.MyBookings.route) },
+                    onNavigateToNotifications = { navController.navigate(Screen.Notifications.route) },
                     onLogout = {
                         navController.navigate(Screen.Welcome.route) {
                             popUpTo(0) { inclusive = true }
                         }
                     }
+                )
+            }
+
+            composable(Screen.EditProfile.route) {
+                EditProfileScreen(
+                    authViewModel = authViewModel,
+                    onNavigateBack = { navController.popBackStack() }
                 )
             }
 

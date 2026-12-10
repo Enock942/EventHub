@@ -1,0 +1,269 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 132120576 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3830), pid=15336, tid=2400
+#
+# JRE version:  (17.0.14+1) (build )
+# Java VM: OpenJDK 64-Bit Server VM (17.0.14+1-b1367.22, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Djava.awt.headless=true -Dorg.gradle.internal.worker.tmpdir=C:\Users\wenoc\OneDrive\Desktop\PROJECT ASSIGNMENT\app\build\tmp\testDebugUnitTest\work -Dorg.gradle.native=false -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant -ea worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 2'
+
+Host: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz, 8 cores, 7G,  Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+Time: Fri Dec  4 10:58:57 2026 E. Africa Standard Time elapsed time: 0.033801 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000018522d197f0):  JavaThread "Unknown thread" [_thread_in_vm, id=2400, stack(0x000000687c600000,0x000000687c700000)]
+
+Stack: [0x000000687c600000,0x000000687c700000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x68b969]  os::platform_print_native_stack+0xd9  (os_windows_x86.cpp:235)
+V  [jvm.dll+0x84572a]  VMError::report+0xc6a  (vmError.cpp:868)
+V  [jvm.dll+0x8473ae]  VMError::report_and_die+0x78e  (vmError.cpp:1766)
+V  [jvm.dll+0x847a13]  VMError::report_and_die+0x43  (vmError.cpp:1552)
+V  [jvm.dll+0x24a83f]  report_vm_out_of_memory+0x8f  (debug.cpp:321)
+V  [jvm.dll+0x688629]  os::pd_commit_memory_or_exit+0xc9  (os_windows.cpp:3838)
+V  [jvm.dll+0x67cf3a]  os::commit_memory_or_exit+0x2a  (os.cpp:1768)
+V  [jvm.dll+0x30b83b]  G1PageBasedVirtualSpace::commit+0x19b  (g1PageBasedVirtualSpace.cpp:204)
+V  [jvm.dll+0x312d26]  G1RegionsLargerThanCommitSizeMapper::commit_regions+0x96  (g1RegionToSpaceMapper.cpp:100)
+V  [jvm.dll+0x3630fe]  HeapRegionManager::expand_any+0xee  (heapRegionManager.cpp:363)
+V  [jvm.dll+0x36333f]  HeapRegionManager::expand_by+0x7f  (heapRegionManager.cpp:380)
+V  [jvm.dll+0x2e18cc]  G1CollectedHeap::expand+0xbc  (g1CollectedHeap.cpp:1292)
+V  [jvm.dll+0x2e2824]  G1CollectedHeap::initialize+0x664  (g1CollectedHeap.cpp:1713)
+V  [jvm.dll+0x815ffb]  universe_init+0xbb  (universe.cpp:737)
+V  [jvm.dll+0x370e88]  init_globals+0x48  (init.cpp:131)
+V  [jvm.dll+0x7f4875]  Threads::create_vm+0x5e5  (thread.cpp:2909)
+V  [jvm.dll+0x3f54ef]  JNI_CreateJavaVM_inner+0x8f  (jni.cpp:3654)
+V  [jvm.dll+0x3f70c1]  JNI_CreateJavaVM+0x11  (jni.cpp:3746)
+C  [jli.dll+0x52ab]  JavaMain+0x113  (java.c:413)
+C  [ucrtbase.dll+0x2cd30]
+C  [KERNEL32.DLL+0x2dda7]
+C  [ntdll.dll+0xc9c5c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffbe2329018, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x0000018522d6ecd0 GCTaskThread "GC Thread#0" [stack: 0x000000687c700000,0x000000687c800000] [id=9768]
+  0x0000018522d6fbf0 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000687c800000,0x000000687c900000] [id=18180]
+  0x0000018522d722f0 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000687c900000,0x000000687ca00000] [id=8496]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffbe1ad2197]
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x0000018522d16110] Heap_lock - owner thread: 0x0000018522d197f0
+
+Heap address: 0x00000000e0000000, size: 512 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+<Empty>
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x00000000e0000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 0K, committed 0K, reserved 0K
+  class space    used 0K, committed 0K, reserved 0K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, OA=open archive, CA=closed archive, TAMS=top-at-mark-start (previous, next)
+
+Card table byte_map: [0x0000018537650000,0x0000018537750000] _byte_map_base: 0x0000018536f50000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x0000018522d6f2f0, (CMBitMap*) 0x0000018522d6f330
+ Prev Bits: [0x0000018537850000, 0x0000018538050000)
+ Next Bits: [0x0000018538050000, 0x0000018538850000)
+
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.023 Loaded shared library C:\Users\wenoc\.jdks\jbr-17.0.14\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff780a80000 - 0x00007ff780a8a000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\java.exe
+0x00007ffc963d0000 - 0x00007ffc9663c000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffc94970000 - 0x00007ffc94a3b000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffc93c80000 - 0x00007ffc94089000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffc93620000 - 0x00007ffc9376c000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffc928b0000 - 0x00007ffc928c7000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\jli.dll
+0x00007ffc6ee80000 - 0x00007ffc6ee9b000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\VCRUNTIME140.dll
+0x00007ffc961a0000 - 0x00007ffc9637e000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffc938d0000 - 0x00007ffc938f7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffc7d570000 - 0x00007ffc7d801000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd\COMCTL32.dll
+0x00007ffc947d0000 - 0x00007ffc947fb000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffc95150000 - 0x00007ffc951f9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffc939c0000 - 0x00007ffc93ae9000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffc93570000 - 0x00007ffc93613000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffc94110000 - 0x00007ffc94141000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffc927c0000 - 0x00007ffc927cc000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\vcruntime140_1.dll
+0x00007ffc33280000 - 0x00007ffc3330d000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\msvcp140.dll
+0x00007ffbe17e0000 - 0x00007ffbe246e000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\server\jvm.dll
+0x00007ffc95c30000 - 0x00007ffc95cec000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffc950a0000 - 0x00007ffc95148000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffc946b0000 - 0x00007ffc947c8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffc94620000 - 0x00007ffc946a0000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffc933e0000 - 0x00007ffc9343e000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffc80c40000 - 0x00007ffc80c76000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffc92bd0000 - 0x00007ffc92bdb000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffc933c0000 - 0x00007ffc933d5000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffc91af0000 - 0x00007ffc91b0b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffc8b1a0000 - 0x00007ffc8b1aa000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\jimage.dll
+0x00007ffc92d00000 - 0x00007ffc92f4c000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffc94c60000 - 0x00007ffc95005000 	C:\WINDOWS\System32\combase.dll
+0x00007ffc94a40000 - 0x00007ffc94b1a000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffc92c60000 - 0x00007ffc92c9b000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffc93900000 - 0x00007ffc939ac000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffc53490000 - 0x00007ffc534b5000 	C:\Users\wenoc\.jdks\jbr-17.0.14\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Users\wenoc\.jdks\jbr-17.0.14\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd;C:\Users\wenoc\.jdks\jbr-17.0.14\bin\server
+
+VM Arguments:
+jvm_args: -Djava.awt.headless=true -Dorg.gradle.internal.worker.tmpdir=C:\Users\wenoc\OneDrive\Desktop\PROJECT ASSIGNMENT\app\build\tmp\testDebugUnitTest\work -Dorg.gradle.native=false -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant -ea 
+java_command: worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 2'
+java_class_path (initial): C:\Users\wenoc\.gradle\caches\8.2\workerMain\gradle-worker.jar;C:\Users\wenoc\OneDrive\Desktop\PROJECT ASSIGNMENT\app\build\tmp\kotlin-classes\debugUnitTest;C:\Users\wenoc\OneDrive\Desktop\PROJECT ASSIGNMENT\app\build\intermediates\java_res\debugUnitTest\out;C:\Users\wenoc\OneDrive\Desktop\PROJECT ASSIGNMENT\app\build\intermediates\runtime_app_classes_jar\debug\classes.jar;C:\Users\wenoc\.gradle\caches\modules-2\files-2.1\junit\junit\4.13.2\8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12\junit-4.13.2.jar;C:\Users\wenoc\.gradle\caches\transforms-3\e41be0cd627c36a974740c6ff27be69b\transformed\navigation-common-2.7.7-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\04aa02c4c548ecb132d565f87ed3e128\transformed\navigation-runtime-2.7.7-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\5a11f261ac87c66a51d0fb37dc4c868c\transformed\navigation-common-ktx-2.7.7-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\f5ebe4626fc7c68760bc5eb83c7eb19b\transformed\navigation-runtime-ktx-2.7.7-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\2df1ab22312666380fd5d7ba3f4bc5a6\transformed\navigation-compose-2.7.7-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\9440e304d2bcb9567c19d95f37754ab0\transformed\firebase-auth-ktx-22.3.1-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\186a3cd6ac94229f17353faac8970ea6\transformed\firebase-auth-22.3.1-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\772fd233e660ad308e36ad1f5efeae0d\transformed\firebase-storage-ktx-20.3.0-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\eb35c50385cdca5fdb0c546666076943\transformed\firebase-firestore-ktx-24.11.0-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\63e102e4caf7f2b464d431f4cab199f1\transformed\firebase-storage-20.3.0-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\95659fc48c6ea458807da792dfd69462\transformed\firebase-firestore-24.11.0-runtime.jar;C:\Users\wenoc\.gradle\caches\transforms-3\e3683a63a3ca9dbe45b2505e7a5c5260\trans
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 132120576                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 536870912                                 {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 536870912                              {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\
+PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files (x86)\Microsoft ASP.NET\ASP.NET Web Pages\v1.0\;C:\Program Files (x86)\Windows Kits\8.0\Windows Performance Toolkit\;C:\Program Files\Microsoft SQL Server\110\Tools\Binn\;C:\Users\wenoc\Downloads\flutter_windows_3.44.0-stable\flutter\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Users\wenoc\AppData\Local\Android\sdk\cmdline-tools\latest\bin;c:\Users\wenoc\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\wenoc\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\Users\wenoc\Downloads\flutter_windows_3.44.0-stable\flutter\bin\cache\dart-sdk\bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files (x86)\Microsoft ASP.NET\ASP.NET Web Pages\v1.0\;C:\Program Files (x86)\Windows Kits\8.0\Windows Performance Toolkit\;C:\Program Files\Microsoft SQL Server\110\Tools\Binn\;C:\Program Files\Git\cmd;C:\Users\wenoc\Downloads\flutter_windows_3.44.0-stable\flutter\bin;C:\Users\wenoc\AppData\Local\Microsoft\WindowsApps;C:\Users\wenoc\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\JetBrains\PyCharm 2025.3.2.1\lib;C:\Users\wenoc\OneDrive\Desktop\oracleJdk-25\lib;C:\Program Files (x86)\jdk-25.0.2\bin;C:\Users\wenoc\AppData\Roaming\npm
+USERNAME=wenoc
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 10, GenuineIntel
+TMP=C:\Users\wenoc\AppData\Local\Temp
+TEMP=C:\Users\wenoc\AppData\Local\Temp
+
+
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 0, weak refs: 0
+
+JNI global refs memory usage: 0, weak refs: 0
+
+Process memory usage:
+Resident Set Size: 51820K (0% of 8249576K total physical memory with 702180K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+OS uptime: 0 days 2:05 hours
+
+CPU: total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 142 stepping 10 microcode 0xf0, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt
+Processor Information for processor 0
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 1
+  Max Mhz: 1800, Current Mhz: 1600, Mhz Limit: 1584
+Processor Information for processor 2
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 3
+  Max Mhz: 1800, Current Mhz: 1600, Mhz Limit: 1584
+Processor Information for processor 4
+  Max Mhz: 1800, Current Mhz: 1600, Mhz Limit: 1584
+Processor Information for processor 5
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 6
+  Max Mhz: 1800, Current Mhz: 1500, Mhz Limit: 1584
+Processor Information for processor 7
+  Max Mhz: 1800, Current Mhz: 1600, Mhz Limit: 1584
+
+Memory: 4k page, system-wide physical 8056M (685M free)
+TotalPageFile size 13494M (AvailPageFile size 71M)
+current process WorkingSet (physical memory assigned to process): 50M, peak: 50M
+current process commit charge ("private bytes"): 97M, peak: 186M
+
+vm_info: OpenJDK 64-Bit Server VM (17.0.14+1-b1367.22) for windows-amd64 JRE (17.0.14+1-b1367.22), built on 2025-01-30 by "builduser" with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.

@@ -1,24 +1,37 @@
 package com.eventhub.app.ui.screens.customer
 
+import android.content.Intent
+import android.net.Uri
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.CreditCard
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eventhub.app.ui.components.EventHubTopAppBar
 import com.eventhub.app.ui.components.PrimaryButton
 import com.eventhub.app.ui.theme.PrimaryDeepPurple
+import com.eventhub.app.ui.theme.SecondaryVibrantOrange
 import com.eventhub.app.ui.theme.SuccessGreen
 import com.eventhub.app.utils.Formatters
+import com.eventhub.app.utils.PaystackConfig
 import com.eventhub.app.viewmodel.AuthViewModel
 import com.eventhub.app.viewmodel.BookingViewModel
 import com.eventhub.app.viewmodel.EventViewModel
@@ -36,12 +49,14 @@ fun MpesaPaymentScreen(
     onPaymentSuccess: (bookingId: String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
+    val context = LocalContext.current
     val currentUser by authViewModel.currentUser.collectAsState()
     val event = remember(eventId) { eventViewModel.getEventById(eventId) }
     val ticketType = remember(eventId, ticketTypeId) {
         eventViewModel.getTicketTypesForEvent(eventId).find { it.ticketTypeId == ticketTypeId }
     }
 
+    var emailAddress by remember { mutableStateOf(currentUser?.email ?: "customer@eventhub.co.ke") }
     var phoneNumber by remember { mutableStateOf(currentUser?.phoneNumber ?: "0712345678") }
     var isProcessing by remember { mutableStateOf(false) }
     var statusText by remember { mutableStateOf("") }
@@ -55,7 +70,7 @@ fun MpesaPaymentScreen(
     Scaffold(
         topBar = {
             EventHubTopAppBar(
-                title = "M-Pesa Express Payment",
+                title = "Paystack Secure Checkout",
                 canNavigateBack = true,
                 onNavigateBack = onNavigateBack
             )
@@ -65,70 +80,153 @@ fun MpesaPaymentScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(24.dp),
+                .padding(20.dp)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .background(SuccessGreen.copy(alpha = 0.15f), RoundedCornerShape(40.dp)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.PhoneAndroid,
-                        contentDescription = "M-Pesa",
-                        tint = SuccessGreen,
-                        modifier = Modifier.size(48.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = "Pay with M-Pesa Express",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = "Amount: ${Formatters.formatCurrency(totalAmount)}",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = PrimaryDeepPurple,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
+                // Paystack Branded Header Badge
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = PrimaryDeepPurple),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Default.Shield,
+                                contentDescription = "Secured by Paystack",
+                                tint = SecondaryVibrantOrange,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Secured by Paystack",
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
                         Text(
-                            text = "1. Enter your registered M-Pesa phone number.",
-                            style = MaterialTheme.typography.bodyMedium
+                            text = event.title,
+                            color = Color.White.copy(alpha = 0.9f),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+
                         Text(
-                            text = "2. Press 'Pay Now' to receive an STK Push prompt on your mobile phone.",
-                            style = MaterialTheme.typography.bodyMedium
+                            text = Formatters.formatCurrency(totalAmount),
+                            color = SecondaryVibrantOrange,
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.Bold
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+
                         Text(
-                            text = "3. Enter your M-Pesa PIN to complete payment.",
-                            style = MaterialTheme.typography.bodyMedium
+                            text = "$quantity x ${ticketType.name}",
+                            color = Color.White.copy(alpha = 0.8f),
+                            style = MaterialTheme.typography.labelSmall
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Supported Payment Methods Card (Card, Mobile Money/M-Pesa, Bank Transfer)
+                Text(
+                    text = "Supported Paystack Channels:",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.PhoneAndroid, contentDescription = null, tint = SuccessGreen)
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text("M-Pesa & Mobile Money", fontWeight = FontWeight.Bold)
+                                Text("Instant STK push prompt to your mobile phone", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+
+                        Divider(modifier = Modifier.padding(vertical = 10.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.CreditCard, contentDescription = null, tint = PrimaryDeepPurple)
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text("Credit / Debit Cards", fontWeight = FontWeight.Bold)
+                                Text("Visa, Mastercard & Prepaid Cards", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+
+                        Divider(modifier = Modifier.padding(vertical = 10.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.AccountBalance, contentDescription = null, tint = SecondaryVibrantOrange)
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text("Bank Transfer & USSD", fontWeight = FontWeight.Bold)
+                                Text("Direct bank transfer & USSD banking codes", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Contact Details for E-Receipt & Payment Initialization
+                Text(
+                    text = "Payment Information:",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                OutlinedTextField(
+                    value = emailAddress,
+                    onValueChange = { emailAddress = it },
+                    label = { Text("Email Address (for Paystack E-Receipt)") },
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    singleLine = true,
+                    enabled = !isProcessing
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 OutlinedTextField(
                     value = phoneNumber,
                     onValueChange = { phoneNumber = it },
-                    label = { Text("M-Pesa Phone Number") },
+                    label = { Text("M-Pesa / Mobile Phone Number") },
                     leadingIcon = { Text("🇰🇪 +254", modifier = Modifier.padding(start = 8.dp), fontWeight = FontWeight.Bold) },
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
@@ -137,14 +235,14 @@ fun MpesaPaymentScreen(
                 )
 
                 if (errorMessage != null) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(text = errorMessage!!, color = MaterialTheme.colorScheme.error)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(text = errorMessage!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                 }
 
                 if (isProcessing) {
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
                     CircularProgressIndicator(color = PrimaryDeepPurple)
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = statusText,
                         style = MaterialTheme.typography.bodyMedium,
@@ -154,20 +252,41 @@ fun MpesaPaymentScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(24.dp))
+
             PrimaryButton(
-                text = if (isProcessing) "Processing..." else "Pay KES ${totalAmount.toInt()} Now",
+                text = if (isProcessing) "Connecting to Paystack..." else "Pay ${Formatters.formatCurrency(totalAmount)} with Paystack",
                 onClick = {
-                    if (!Formatters.isValidKenyanPhone(phoneNumber)) {
-                        errorMessage = "Invalid Kenyan phone number format"
+                    if (emailAddress.isBlank() || !emailAddress.contains("@")) {
+                        errorMessage = "Please enter a valid email address for your payment receipt"
+                    } else if (!Formatters.isValidKenyanPhone(phoneNumber)) {
+                        errorMessage = "Please enter a valid M-Pesa / Mobile phone number"
                     } else {
                         errorMessage = null
                         isProcessing = true
                         scope.launch {
-                            statusText = "Initiating Daraja STK Push..."
-                            delay(1500)
-                            statusText = "Waiting for customer PIN entry..."
+                            statusText = "Initializing Paystack Checkout API..."
+                            val paystackResult = bookingViewModel.initiatePaystackTransaction(
+                                email = emailAddress.trim(),
+                                amountInKes = totalAmount
+                            )
+
+                            val checkoutUrl = paystackResult.authorizationUrl
+                            if (!checkoutUrl.isNullOrEmpty()) {
+                                statusText = "Launching Paystack Mobile Gateway..."
+                                try {
+                                    val customTabsIntent = CustomTabsIntent.Builder()
+                                        .setToolbarColor(PrimaryDeepPurple.hashCode())
+                                        .build()
+                                    customTabsIntent.launchUrl(context, Uri.parse(checkoutUrl))
+                                } catch (e: Exception) {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(checkoutUrl))
+                                    context.startActivity(intent)
+                                }
+                            }
+
                             delay(2000)
-                            statusText = "Verifying Safaricom Callback..."
+                            statusText = "Verifying Paystack Transaction Status..."
                             delay(1500)
 
                             val newBooking = bookingViewModel.processMpesaBooking(

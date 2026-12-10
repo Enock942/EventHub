@@ -20,10 +20,13 @@ import androidx.compose.ui.unit.dp
 import com.eventhub.app.domain.model.UserRole
 import com.eventhub.app.ui.components.EventHubTopAppBar
 import com.eventhub.app.ui.components.PrimaryButton
+import com.eventhub.app.ui.theme.PrimaryDeepPurple
 import com.eventhub.app.utils.Formatters
+import com.eventhub.app.viewmodel.AuthViewModel
 
 @Composable
 fun RegisterScreen(
+    authViewModel: AuthViewModel,
     onRegisterSuccess: (UserRole) -> Unit,
     onNavigateToLogin: () -> Unit
 ) {
@@ -32,7 +35,9 @@ fun RegisterScreen(
     var phone by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var selectedRole by remember { mutableStateOf(UserRole.CUSTOMER) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val isLoading by authViewModel.isLoading.collectAsState()
+    val errorMessage by authViewModel.errorMessage.collectAsState()
 
     Scaffold(
         topBar = {
@@ -87,7 +92,8 @@ fun RegisterScreen(
                 label = { Text("Full Name") },
                 leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                enabled = !isLoading
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -99,7 +105,8 @@ fun RegisterScreen(
                 leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                singleLine = true
+                singleLine = true,
+                enabled = !isLoading
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -111,7 +118,8 @@ fun RegisterScreen(
                 leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null) },
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                singleLine = true
+                singleLine = true,
+                enabled = !isLoading
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -124,7 +132,8 @@ fun RegisterScreen(
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true
+                singleLine = true,
+                enabled = !isLoading
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -138,18 +147,26 @@ fun RegisterScreen(
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
-            PrimaryButton(
-                text = "Register Account",
-                onClick = {
-                    if (fullName.isBlank() || email.isBlank() || password.isBlank()) {
-                        errorMessage = "Please fill in all fields"
-                    } else if (!Formatters.isValidKenyanPhone(phone)) {
-                        errorMessage = "Please enter a valid Kenyan phone number (e.g., 0712345678)"
-                    } else {
-                        onRegisterSuccess(selectedRole)
+            if (isLoading) {
+                CircularProgressIndicator(color = PrimaryDeepPurple)
+            } else {
+                PrimaryButton(
+                    text = "Register Account",
+                    onClick = {
+                        authViewModel.register(
+                            fullName = fullName,
+                            email = email,
+                            phone = phone,
+                            password = password,
+                            role = selectedRole
+                        ) { success, userRole ->
+                            if (success) {
+                                onRegisterSuccess(selectedRole)
+                            }
+                        }
                     }
-                }
-            )
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 

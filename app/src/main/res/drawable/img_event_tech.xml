@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="800dp"
+    android:height="500dp"
+    android:viewportWidth="800"
+    android:viewportHeight="500">
+    <!-- Background Gradient/Surface -->
+    <path
+        android:fillColor="#12005E"
+        android:pathData="M0,0h800v500h-800z" />
+    <path
+        android:fillColor="#4A148C"
+        android:pathData="M0,0 L800,200 L800,500 L0,500 Z" />
+    <path
+        android:fillColor="#7C43BD"
+        android:pathData="M0,300 L800,100 L800,500 L0,500 Z" />
+
+    <!-- Stage / Tech Exhibition Lights -->
+    <path
+        android:fillColor="#FF6D00"
+        android:pathData="M200,100 L300,500 L100,500 Z" />
+    <path
+        android:fillColor="#FF9E40"
+        android:pathData="M600,100 L700,500 L500,500 Z" />
+
+    <!-- Tech Banner & Screen -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M250,120 h300 v180 h-300 z" />
+    <path
+        android:fillColor="#212121"
+        android:pathData="M260,130 h280 v160 h-280 z" />
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M290,160 h100 v8 h-100 z" />
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M290,180 h180 v8 h-180 z" />
+    <path
+        android:fillColor="#FF6D00"
+        android:pathData="M290,200 h140 v8 h-140 z" />
+</vector>

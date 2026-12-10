@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="125dp"
+    android:viewportWidth="800"
+    android:viewportHeight="500">
+    <path
+        android:fillColor="#0288D1"
+        android:pathData="M0,0h800v500h-800z" />
+    <path
+        android:fillColor="#01579B"
+        android:pathData="M0,200 L800,100 L800,500 L0,500 Z" />
+    <!-- Workshop Screen -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M200,100 h400 v220 h-400 z" />
+    <path
+        android:fillColor="#FF6D00"
+        android:pathData="M240,140 h150 v20 h-150 z" />
+    <path
+        android:fillColor="#212121"
+        android:pathData="M240,180 h280 v12 h-280 z" />
+</vector>

@@ -1,5 +1,6 @@
 package com.eventhub.app.viewmodel
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import com.eventhub.app.data.repository.EventHubRepository
 import com.eventhub.app.domain.model.DigitalTicket
@@ -11,6 +12,10 @@ class OrganizerViewModel : ViewModel() {
 
     val events: StateFlow<List<Event>> = EventHubRepository.events
     val bookings = EventHubRepository.bookings
+
+    suspend fun uploadEventPoster(imageUri: Uri, eventId: String): String {
+        return EventHubRepository.uploadEventPoster(imageUri, eventId)
+    }
 
     fun createEvent(event: Event, tickets: List<TicketType>) {
         EventHubRepository.createEvent(event, tickets)

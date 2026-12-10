@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Center Container Badge -->
+    <path
+        android:fillColor="#FF6D00"
+        android:pathData="M34,24 L74,24 A10,10 0,0,1 84,34 L84,74 A10,10 0,0,1 74,84 L34,84 A10,10 0,0,1 24,74 L24,34 A10,10 0,0,1 34,24 Z" />
+
+    <!-- White Ticket Icon Symbol -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,40 C36,38.89 36.89,38 38,38 L70,38 C71.11,38 72,38.89 72,40 L72,48 C69.79,48 68,49.79 68,52 C68,54.21 69.79,56 72,56 L72,68 C72,69.11 71.11,70 70,70 L38,70 C36.89,70 36,69.11 36,68 L36,56 C38.21,56 40,54.21 40,52 C40,49.79 38.21,48 36,48 Z" />
+
+    <!-- Deep Purple Ticket Details -->
+    <path
+        android:fillColor="#4A148C"
+        android:pathData="M46,46 L62,46 A2,2 0,0,1 64,48 A2,2 0,0,1 62,50 L46,50 A2,2 0,0,1 44,48 A2,2 0,0,1 46,46 Z" />
+    <path
+        android:fillColor="#4A148C"
+        android:pathData="M46,54 L58,54 A2,2 0,0,1 60,56 A2,2 0,0,1 58,58 L46,58 A2,2 0,0,1 44,56 A2,2 0,0,1 46,54 Z" />
+    <path
+        android:fillColor="#4A148C"
+        android:pathData="M46,62 L54,62 A2,2 0,0,1 56,64 A2,2 0,0,1 54,66 L46,66 A2,2 0,0,1 44,64 A2,2 0,0,1 46,62 Z" />
+</vector>
